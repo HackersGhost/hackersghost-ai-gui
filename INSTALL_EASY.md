@@ -1,4 +1,4 @@
-# Simple first-time installation (Linux) — 2.2.0
+# Simple first-time installation (Linux) — 2.2.1
 
 HackersGhost AI GUI supports Parrot OS, Kali Linux, and Debian desktops.
 
@@ -49,9 +49,9 @@ Use a Python environment with cryptography installed:
 
     python installer/install_gui.py --verify-only
 
-This verifies the live signed release without installing it. To verify a local 2.2.0 pair without network access, use:
+This verifies the live signed release without installing it. To verify a local 2.2.1 pair without network access, use:
 
-    python installer/install_gui.py --verify-only --manifest /path/to/latest.json --archive /path/to/HackersGhost-AI-2.2.0.zip
+    python installer/install_gui.py --verify-only --manifest /path/to/latest.json --archive /path/to/HackersGhost-AI-2.2.1.zip
 
 ## Publisher checklist
 
