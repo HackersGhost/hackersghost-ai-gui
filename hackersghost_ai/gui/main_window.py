@@ -54,6 +54,7 @@ class MainWindow(QMainWindow):
         self._worker = None
         self._update_worker = None
         self._available_release = None
+        self._downloaded_archive = None
         self._attachment = None
         self._conversation_started = False
         self._close_pending = False
@@ -93,10 +94,10 @@ class MainWindow(QMainWindow):
         self.download_update_button = QPushButton("Download")
         self.download_update_button.setAccessibleName("Download update")
         self.download_update_button.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_DialogSaveButton))
-        self.download_update_button.setToolTip("Save the verified GUI ZIP for manual installation.")
+        self.download_update_button.setToolTip("Save the verified GUI ZIP for installation now or manually later.")
         self.install_update_button = QPushButton("Install")
         self.install_update_button.setAccessibleName("Install verified GUI update")
-        self.install_update_button.setToolTip("Download, verify, and install the GUI update for this user.")
+        self.install_update_button.setToolTip("Install the saved verified ZIP, or download and install if needed.")
         self.attach_button = self._tool_button(QStyle.StandardPixmap.SP_DirOpenIcon, "Attach text file")
         self.review_attachment_button = self._tool_button(QStyle.StandardPixmap.SP_FileDialogDetailedView, "Review attachment")
         self.remove_attachment_button = self._tool_button(QStyle.StandardPixmap.SP_DialogCloseButton, "Remove attachment")
@@ -495,6 +496,7 @@ class MainWindow(QMainWindow):
         if self._busy() or self._close_pending:
             return
         self._available_release = None
+        self._downloaded_archive = None
         self.update_label.setText("Checking GUI updates...")
         self._start_update_worker(UpdateWorker(self.update_service, self))
 
@@ -535,6 +537,7 @@ class MainWindow(QMainWindow):
         self._start_update_worker(UpdateWorker(
             self.update_service, self, release=release, install=True,
             desktop_dir=Path(desktop) if desktop else None,
+            archive_path=self._downloaded_archive,
         ))
 
     @Slot()
@@ -570,6 +573,7 @@ class MainWindow(QMainWindow):
     def _on_update_result(self, result):
         if isinstance(result, InstallResult):
             self._available_release = None
+            self._downloaded_archive = None
             if result.launcher_issue:
                 self.update_label.setText(result.launcher_issue)
             else:
@@ -587,18 +591,19 @@ class MainWindow(QMainWindow):
                 message.deleteLater()
         elif isinstance(result, UpdateStatus):
             self._available_release = result.release
+            self._downloaded_archive = None
             self.update_label.setText(result.message)
         else:
-            self._available_release = None
-            self.update_label.setText("Verified GUI ZIP saved. Installation is manual.")
+            self._downloaded_archive = Path(result)
+            self.update_label.setText("Verified GUI ZIP saved. Ready to install.")
             if not self._close_pending:
                 message = QMessageBox(self)
                 message.setWindowTitle("GUI update downloaded")
                 message.setTextFormat(Qt.TextFormat.PlainText)
                 message.setText(
                     f"Verified download saved to:\n{result}\n\n"
-                    "Extract it into a new folder and launch its scripts/run_gui.sh. "
-                    "Keep the old folder until the new version works. The running app and CLI were not changed."
+                    "Click Install to verify the saved ZIP again and install without downloading it again. "
+                    "You can also keep the ZIP for manual installation. The running app and CLI were not changed."
                 )
                 message.exec()
                 message.deleteLater()
@@ -606,6 +611,7 @@ class MainWindow(QMainWindow):
     @Slot(str)
     def _on_update_error(self, message):
         self._available_release = None
+        self._downloaded_archive = None
         self.update_label.setText(message)
 
     @Slot()
