@@ -1,10 +1,10 @@
-# Simple first-time installation (Linux)
+# Simple first-time installation (Linux) — 2.2.0
 
 HackersGhost AI GUI supports Parrot OS, Kali Linux, and Debian desktops.
 
 This is a **one-command guided installer**, not yet a graphical Debian package. It is separate from the existing CLI.
 
-## After the installer has been published
+## First-time installation
 
 Download **HackersGhost-AI-Install.py** from the official HackersGhost GUI download page via HTTPS:
 
@@ -49,14 +49,15 @@ Use a Python environment with cryptography installed:
 
     python installer/install_gui.py --verify-only
 
-This verifies the live signed release without installing it. The optional --manifest
-and --archive arguments can verify a local pair of files without network access.
+This verifies the live signed release without installing it. To verify a local 2.2.0 pair without network access, use:
+
+    python installer/install_gui.py --verify-only --manifest /path/to/latest.json --archive /path/to/HackersGhost-AI-2.2.0.zip
 
 ## Publisher checklist
 
 - Confirm the pinned Ed25519 public key matches the production GUI.
 - Publish HackersGhost-AI-Install.py as an exact reviewed copy of installer/install_gui.py.
-- Upload the signed versioned ZIP and latest.json first; this installer never signs.
+- Build and sign the versioned ZIP with the existing offline publisher key. Upload the ZIP before latest.json; this installer never signs.
 - Then publish the installer to the HTTPS location above.
 - Test clean Parrot, Kali and Debian first installs, menu launch, a subsequent signed update and rollback.
 - Retain existing ZIP releases for earlier users.

@@ -1,8 +1,8 @@
 # HackersGhost AI GUI
 
-HackersGhost AI GUI 2.1.1 is the stable Linux desktop edition of HackersGhost AI for Parrot OS, Kali Linux and Debian. It is built with Python and PySide6 and is distributed as a source ZIP with a Linux launch script rather than as a standalone executable.
+HackersGhost AI GUI 2.2.0 is the Linux desktop edition of HackersGhost AI for Parrot OS, Kali Linux and Debian. It is built with Python and PySide6 and is distributed as a source ZIP with a Linux launch script rather than as a standalone executable.
 
-HackersGhost AI is primarily specialized in ethical hacking, cybersecurity, Linux security and authorized security labs. The development branch also supports general questions with a brief specialization notice for off-topic requests, while keeping the existing advisory and safety boundaries. The stable release described above retains its original specialist scope.
+HackersGhost AI is primarily specialized in ethical hacking, cybersecurity, Linux security and authorized security labs. Version 2.2.0 also supports general questions with a brief specialization notice for off-topic requests, while keeping the existing advisory and safety boundaries.
 
 OpenAI mode sends questions and conversation context to the OpenAI Responses API and requires your own API key and access to the model you select. API usage is separate from ChatGPT. Offline demo mode works without an OpenAI API request or credential lookup. The application does not execute shell commands or browse the web.
 
@@ -32,16 +32,16 @@ and adds an application-menu shortcut. It still requires one terminal
 command and is not yet a graphical .deb installer. See [INSTALL_EASY.md](INSTALL_EASY.md)
 for requirements and instructions.
 
-Existing GUI 2.1.0 users should update inside the GUI once 2.1.1 is
+Existing GUI 2.1.0 and 2.1.1 users should update inside the GUI once 2.2.0 is
 published; do not run the first-time installer over an existing setup.
 
 ## Install and run
 
 Requirements: a Linux desktop session, Python 3.10 or later, and an internet connection for the initial dependency installation.
 
-1. Transfer `HackersGhost-AI-2.1.1.zip` to your Linux computer.
+1. Transfer `HackersGhost-AI-2.2.0.zip` to your Linux computer.
 2. Extract it, for example into your `Projects` folder.
-3. Open a terminal inside the extracted `HackersGhost-AI-2.1.1` folder.
+3. Open a terminal inside the extracted `HackersGhost-AI-2.2.0` folder.
 4. Install the system dependencies once:
 
 ```bash
@@ -182,7 +182,7 @@ The application does not execute shell commands requested by AI responses. Updat
 
 HackersGhost AI is designed for cybersecurity, ethical hacking, defensive security, incident response, malware analysis, vulnerability research, web security, network security, privacy, OPSEC, authentication, credentials, security tooling and authorized security labs.
 
-In this development branch, off-topic requests receive a helpful answer with one short specialization notice in the user's language, when safe and within the assistant's capabilities. Security-related requests do not receive that notice. Safety, privacy and advisory-only limitations remain unchanged.
+In version 2.2.0, off-topic requests receive a helpful answer with one short specialization notice in the user's language, when safe and within the assistant's capabilities. Security-related requests do not receive that notice. Safety, privacy and advisory-only limitations remain unchanged.
 
 ## Subsequent launches
 
@@ -234,11 +234,11 @@ The GUI trusts the same pinned publisher Ed25519 public key used by the official
 
 The private signing key must remain outside the repository and outside the public download directory.
 
-Example signing command for 2.1.1:
+Example signing command for 2.2.0:
 
 ```bash
-python scripts/sign_gui_release.py /path/to/HackersGhost-AI-2.1.1.zip \
-  --version 2.1.1 \
+python scripts/sign_gui_release.py /path/to/HackersGhost-AI-2.2.0.zip \
+  --version 2.2.0 \
   --private-key /path/to/existing-offline-signing-key \
   --output /path/to/new/latest.json
 ```
@@ -246,6 +246,12 @@ python scripts/sign_gui_release.py /path/to/HackersGhost-AI-2.1.1.zip \
 The helper verifies that the private key matches the public key pinned in the GUI, validates the release ZIP and refuses to overwrite an existing output manifest.
 
 Publish the versioned ZIP first and `latest.json` last. Never upload or commit the private signing key.
+
+## Changes in 2.2.0
+
+General questions are now supported with a single brief specialization notice in the user's language for off-topic requests. Adjacent technical subjects can be answered without a security context. Security-related requests do not receive the notice. The shared specialist policy, advisory-only behavior, privacy controls and signed update mechanisms remain in place. The CLI and GUI use the same updated policy.
+
+The GUI passed 93 local automated tests on the owner's Parrot OS laptop, and the owner confirmed the live behavior test. Fresh installation and live update from the public 2.2.0 feed remain to be verified after publication.
 
 ## Changes in 2.1.1
 
