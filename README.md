@@ -1,6 +1,6 @@
 # HackersGhost AI GUI
 
-HackersGhost AI GUI 2.2.0 is the Linux desktop edition of HackersGhost AI for Parrot OS, Kali Linux and Debian. It is built with Python and PySide6 and is distributed as a source ZIP with a Linux launch script rather than as a standalone executable.
+HackersGhost AI GUI 2.2.1 is the Linux desktop edition of HackersGhost AI for Parrot OS, Kali Linux and Debian. It is built with Python and PySide6 and is distributed as a source ZIP with a Linux launch script rather than as a standalone executable.
 
 HackersGhost AI is primarily specialized in ethical hacking, cybersecurity, Linux security and authorized security labs. Version 2.2.0 also supports general questions with a brief specialization notice for off-topic requests, while keeping the existing advisory and safety boundaries.
 
@@ -32,16 +32,16 @@ and adds an application-menu shortcut. It still requires one terminal
 command and is not yet a graphical .deb installer. See [INSTALL_EASY.md](INSTALL_EASY.md)
 for requirements and instructions.
 
-Existing GUI 2.1.0 and 2.1.1 users should update inside the GUI once 2.2.0 is
+Existing GUI 2.1.0, 2.1.1 and 2.2.0 users should update inside the GUI once 2.2.1 is
 published; do not run the first-time installer over an existing setup.
 
 ## Install and run
 
 Requirements: a Linux desktop session, Python 3.10 or later, and an internet connection for the initial dependency installation.
 
-1. Transfer `HackersGhost-AI-2.2.0.zip` to your Linux computer.
+1. Transfer `HackersGhost-AI-2.2.1.zip` to your Linux computer.
 2. Extract it, for example into your `Projects` folder.
-3. Open a terminal inside the extracted `HackersGhost-AI-2.2.0` folder.
+3. Open a terminal inside the extracted `HackersGhost-AI-2.2.1` folder.
 4. Install the system dependencies once:
 
 ```bash
@@ -164,7 +164,9 @@ For Linux users, **Install** asks permission, downloads the signed release, vali
 
 The managed installer deliberately reuses the existing GUI Python environment. Keep the original installation folder containing its Python environment; a future release may provide a dedicated shared runtime. A release needing new Python dependencies may require a separate dependency upgrade. If a desktop shortcut cannot be updated, the release folder is preserved and the error is shown; the app will not claim the shortcut was installed.
 
-**Download** remains available for users who prefer the old manual workflow: extract the verified ZIP into a new folder, launch `scripts/run_gui.sh`, and update the desktop shortcut after checking the new version.
+After **Download**, **Install** remains available and reuses the saved ZIP during the current session, provided you have not started a new Check. The signature, expiry, checksum and archive structure are checked again before installation. If the file is missing or invalid, installation stops; use Check and download a fresh copy. Direct Install without a prior Download remains supported.
+
+**Download** also remains available for users who prefer the manual workflow: extract the verified ZIP into a new folder, launch `scripts/run_gui.sh`, and update the desktop shortcut after checking the new version.
 
 **Upgrading from 2.0.0:** The 2.0.0 GUI can only check and download releases; it does not yet have the new Install button. Upgrade to 2.1.0 once using the verified manual ZIP method. Thereafter, newer signed GUI releases can be installed with the Install button; the CLI update command does not update the separate GUI.
 
@@ -234,11 +236,11 @@ The GUI trusts the same pinned publisher Ed25519 public key used by the official
 
 The private signing key must remain outside the repository and outside the public download directory.
 
-Example signing command for 2.2.0:
+Example signing command for 2.2.1:
 
 ```bash
-python scripts/sign_gui_release.py /path/to/HackersGhost-AI-2.2.0.zip \
-  --version 2.2.0 \
+python scripts/sign_gui_release.py /path/to/HackersGhost-AI-2.2.1.zip \
+  --version 2.2.1 \
   --private-key /path/to/existing-offline-signing-key \
   --output /path/to/new/latest.json
 ```
@@ -246,6 +248,10 @@ python scripts/sign_gui_release.py /path/to/HackersGhost-AI-2.2.0.zip \
 The helper verifies that the private key matches the public key pinned in the GUI, validates the release ZIP and refuses to overwrite an existing output manifest.
 
 Publish the versioned ZIP first and `latest.json` last. Never upload or commit the private signing key.
+
+## Changes in 2.2.1
+
+Fixes the update interface so Install remains available after saving a verified ZIP. Installation reuses the saved archive with full revalidation and explicit consent. Direct installation and rollback remain supported.
 
 ## Changes in 2.2.0
 
