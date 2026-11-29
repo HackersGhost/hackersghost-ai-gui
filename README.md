@@ -2,7 +2,7 @@
 
 HackersGhost AI GUI 2.1.1 is the stable Linux desktop edition of HackersGhost AI for Parrot OS, Kali Linux and Debian. It is built with Python and PySide6 and is distributed as a source ZIP with a Linux launch script rather than as a standalone executable.
 
-HackersGhost AI is intentionally specialized in ethical hacking, cybersecurity, Linux security and authorized security labs. It is not a general-purpose chatbot. Adjacent subjects such as Linux, Bash, Python, Git, DNS, HTTP, servers, virtualization, containers, cloud systems and networking are in scope when they are directly relevant to security, hardening, privacy, forensics or a lab.
+HackersGhost AI is primarily specialized in ethical hacking, cybersecurity, Linux security and authorized security labs. The development branch also supports general questions with a brief specialization notice for off-topic requests, while keeping the existing advisory and safety boundaries. The stable release described above retains its original specialist scope.
 
 OpenAI mode sends questions and conversation context to the OpenAI Responses API and requires your own API key and access to the model you select. API usage is separate from ChatGPT. Offline demo mode works without an OpenAI API request or credential lookup. The application does not execute shell commands or browse the web.
 
@@ -182,7 +182,7 @@ The application does not execute shell commands requested by AI responses. Updat
 
 HackersGhost AI is designed for cybersecurity, ethical hacking, defensive security, incident response, malware analysis, vulnerability research, web security, network security, privacy, OPSEC, authentication, credentials, security tooling and authorized security labs.
 
-Off-topic requests receive the HackersGhost AI scope refusal. The GUI does not broaden into a general-purpose assistant.
+In this development branch, off-topic requests receive a helpful answer with one short specialization notice in the user's language, when safe and within the assistant's capabilities. Security-related requests do not receive that notice. Safety, privacy and advisory-only limitations remain unchanged.
 
 ## Subsequent launches
 

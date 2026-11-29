@@ -1,13 +1,21 @@
 import unittest
 
-from hackersghost_ai.core.policy import INSTRUCTIONS, SCOPE_REFUSAL
+from hackersghost_ai.core.policy import INSTRUCTIONS, SCOPE_NOTICE
 
 
 class PolicyTests(unittest.TestCase):
-    def test_product_is_not_general_purpose(self):
-        self.assertIn("not a\ngeneral-purpose chatbot", INSTRUCTIONS)
-        self.assertIn("For an off-topic request, do not answer the request.", INSTRUCTIONS)
-        self.assertIn(SCOPE_REFUSAL, INSTRUCTIONS)
+    def test_general_questions_are_answered_with_notice(self):
+        self.assertIn("give a helpful, substantive answer when safe", INSTRUCTIONS)
+        self.assertIn(SCOPE_NOTICE, INSTRUCTIONS)
+        self.assertIn("Translate the notice into the user's language", INSTRUCTIONS)
+        self.assertIn("Do not repeat it within the same", INSTRUCTIONS)
+        self.assertIn("Do not add a scope notice to security-related answers", INSTRUCTIONS)
+        self.assertNotIn("For an off-topic request, do not answer the request.", INSTRUCTIONS)
+
+    def test_general_safety_remains(self):
+        self.assertIn("Apply the same safety, privacy, honesty and capability boundaries", INSTRUCTIONS)
+        self.assertIn("Do not relax safeguards", INSTRUCTIONS)
+        self.assertIn("Decline or redirect harmful requests", INSTRUCTIONS)
 
     def test_security_domains_are_explicit(self):
         for topic in (
@@ -22,11 +30,11 @@ class PolicyTests(unittest.TestCase):
         ):
             self.assertIn(topic, INSTRUCTIONS)
 
-    def test_adjacent_technical_topics_require_security_context(self):
+    def test_adjacent_technical_topics_are_supported(self):
         self.assertIn("Adjacent technical subjects", INSTRUCTIONS)
         self.assertIn("Linux", INSTRUCTIONS)
         self.assertIn("Python", INSTRUCTIONS)
-        self.assertIn("directly relevant to a cybersecurity", INSTRUCTIONS)
+        self.assertIn("without a security context", INSTRUCTIONS)
 
     def test_advisory_boundaries_remain(self):
         self.assertIn("Never claim that you executed a command", INSTRUCTIONS)
