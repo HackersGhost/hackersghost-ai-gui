@@ -72,6 +72,45 @@ class UpdateTests(unittest.TestCase):
             self.assertEqual(fetch.call_args_list[0].args, (FEED, MANIFEST_LIMIT))
             self.assertEqual(fetch.call_args_list[1].args, (self.info["url"], PACKAGE_LIMIT))
 
+    def test_saved_archive_install_does_not_download_again(self):
+        release = self.release()
+        with tempfile.TemporaryDirectory() as folder, \
+             patch.object(self.service, "_fetch", return_value=self.package) as fetch, \
+             patch("hackersghost_ai.core.update_installer.install_archive") as install:
+            destination = Path(folder) / "saved.zip"
+            self.service.download_release(release, destination)
+            fetch.reset_mock()
+            self.service.install_release(release, archive_path=destination)
+            fetch.assert_not_called()
+            install.assert_called_once_with(self.package, release, desktop_dir=None)
+
+    def test_saved_archive_install_rejects_missing_tampered_and_expired(self):
+        release = self.release()
+        with tempfile.TemporaryDirectory() as folder, \
+             patch.object(self.service, "_fetch") as fetch, \
+             patch("hackersghost_ai.core.update_installer.install_archive") as install:
+            destination = Path(folder) / "saved.zip"
+            with self.assertRaises(UpdateError):
+                self.service.install_release(release, archive_path=destination)
+            destination.write_bytes(b"tampered")
+            with self.assertRaises(UpdateError):
+                self.service.install_release(release, archive_path=destination)
+            destination.write_bytes(self.package)
+            with patch("time.time", return_value=release.expires + 1), self.assertRaises(UpdateError):
+                self.service.install_release(release, archive_path=destination)
+            with self.assertRaises(UpdateError):
+                self.service.install_release(replace(release, version="0.1.5"), archive_path=destination)
+            fetch.assert_not_called()
+            install.assert_not_called()
+
+    def test_direct_install_still_downloads(self):
+        release = self.release()
+        with patch.object(self.service, "_fetch", return_value=self.package) as fetch, \
+             patch("hackersghost_ai.core.update_installer.install_archive") as install:
+            self.service.install_release(release)
+            fetch.assert_called_once_with(release.url, PACKAGE_LIMIT)
+            install.assert_called_once_with(self.package, release, desktop_dir=None)
+
     def test_equal_or_older_versions_are_not_updates(self):
         for version in ("0.1.3", "0.1.2"):
             info = dict(self.info, version=version, url=DOWNLOAD_BASE + f"HackersGhost-AI-{version}.zip")
